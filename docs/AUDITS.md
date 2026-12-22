@@ -33,3 +33,19 @@ kept here because commit messages cite them like any other.
 | `PPRE-F1` | low | fixed, tick 165 | npm run verify started a server and handed the same missing browser to every gate in turn |
 | `PTAP-F1` | low | fixed, tick 234 | Controls shorter than 24 pixels at a phone width |
 | `PFF-F1` | low | fixed, tick 226 | npm run capture resolves ffmpeg off PATH and asks for it only after the browser has launched |
+
+## Borrowed method, 2026-12-22: the money held, the colour did not
+
+121 single edits to `src/lib/density.mjs`, run against `npm run check`. **50 caught, 41%.** Where they fell matters more than the rate: **every edit to the cost arithmetic died**, which is the half of this page that makes a claim in currency. The survivors were all in `heat`, `tint` and `TINT_STOPS`.
+
+| id | severity | status | what |
+|---|---|---|---|
+| `PCMUT-F1` | **medium** | fixed, tick 246 | Nothing held `heat` to being a reading of anything. `check:page` reads every cell's computed colour out of the browser and holds it to `heat()` and `tint()`, which is the right check for whether the page paints what the library says and cannot ask whether the library says anything: make `heat` return a constant and the map goes one flat colour, the legend stays correct because it is painted from the same stops, and that gate still passes because both sides of its comparison move together. `check:heat` asserts what the colour is for instead: it falls strictly across the scale, its ends are 1 and 0, it clamps outside, a region with no tokens is 0 rather than hottest, and the committed documents paint at least a fifth of the ramp. Five breaks, all failing: a constant, an inversion, a removed clamp, a flattened step, and the empty-region guard flipped. |
+
+### The guard needed its own line
+
+Flipping `if (charsPerToken <= 0) return 0` to `return 1` passed the first version of this gate: 1 is inside the ramp, and every other check walks the scale rather than the guard. It paints every empty line the hottest colour on the page, which is the opposite of what it means. A guard is a decision and gets a line of its own.
+
+### The colour stops are not a gap
+
+`TINT_STOPS` survivors are not treated as findings. Which colours the ramp uses is a design decision with no correct answer to hold it to, and the claim a reader relies on, that the legend describes the map, is structural: both are painted from the same array. Mutating a stop changes what you see and makes nothing false. Counting those seven as gaps would have put the rate at 47% and sent the next hour into repainting a legend that already cannot lie.
