@@ -42,6 +42,8 @@ kept here because commit messages cite them like any other.
 
 121 single edits to `src/lib/density.mjs`, run against `npm run check`. **50 caught, 41%.** Where they fell matters more than the rate: **every edit to the cost arithmetic died**, which is the half of this page that makes a claim in currency. The survivors were all in `heat`, `tint` and `TINT_STOPS`.
 
+1 finding, 1 closed.
+
 | id | severity | status | what |
 |---|---|---|---|
 | `PCMUT-F1` | **medium** | fixed, tick 246 | Nothing held `heat` to being a reading of anything. `check:page` reads every cell's computed colour out of the browser and holds it to `heat()` and `tint()`, which is the right check for whether the page paints what the library says and cannot ask whether the library says anything: make `heat` return a constant and the map goes one flat colour, the legend stays correct because it is painted from the same stops, and that gate still passes because both sides of its comparison move together. `check:heat` asserts what the colour is for instead: it falls strictly across the scale, its ends are 1 and 0, it clamps outside, a region with no tokens is 0 rather than hottest, and the committed documents paint at least a fifth of the ramp. Five breaks, all failing: a constant, an inversion, a removed clamp, a flattened step, and the empty-region guard flipped. |
