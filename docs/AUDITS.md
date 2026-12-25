@@ -2,10 +2,13 @@
 
 Commit messages cite identifiers like `PCON-F1`. This is what they refer to.
 
-No audit pass has been run against this project yet. Every finding here was
-raised by a sweep of a class found in another project in the same workspace.
+No perspective pass has been run against this project: none of the lenses the
+audit lists in this workspace are named after. The findings here were produced
+by two other things: a class swept from another project, and a method borrowed
+from outside.
 
-**12 findings, 10 closed, 2 open**.
+**13 findings, 11 closed, 2 open**, across one sweep and one borrowed method
+campaign.
 
 Held to the workspace queue this project is built from by
 `tools/check-audit-status.mjs`, which fails if a row here says anything the
@@ -17,10 +20,11 @@ Not a perspective and not an agent. Findings raised against this project while
 a class found somewhere else in the workspace was being swept across all eight,
 kept here because commit messages cite them like any other.
 
-12 findings, 10 closed.
+13 findings, 11 closed.
 
 | id | severity | status | finding |
 |---|---|---|---|
+| `PHDR-F1` | low | fixed, tick 260 | The audit list opened by saying no audit pass had been run against this project, above the section recording the borrowed method campaign of 22 December. No auditor pass has been run here, which is the one part of that sentence that was still true. The header now says what produced the findings, and counts those. Found by the auditor on `evalkit` and `gatewaylab` and swept: four audit lists carried the sentence and no other one does. |
 | `PCAP-F1` | medium | fixed, tick 226 | capture.mjs hands the committed GIF to ffmpeg, and never asks whether ffmpeg is installed |
 | `PCON-F1` | medium | fixed, tick 176 | The grain select is bounded at 1.35:1 and the range inputs have no boundary of their own |
 | `PFOLD-F1` | medium | fixed, tick 230 | The picture the page is built on is below the fold at both widths |
