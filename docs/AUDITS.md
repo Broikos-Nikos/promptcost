@@ -7,7 +7,7 @@ audit lists in this workspace are named after. The findings here were produced
 by two other things: a class swept from another project, and a method borrowed
 from outside.
 
-**13 findings, 11 closed, 2 open**, across one sweep and one borrowed method
+**15 findings, 15 closed, 0 open**, across one sweep and one borrowed method
 campaign.
 
 Held to the workspace queue this project is built from by
@@ -20,7 +20,7 @@ Not a perspective and not an agent. Findings raised against this project while
 a class found somewhere else in the workspace was being swept across all eight,
 kept here because commit messages cite them like any other.
 
-13 findings, 11 closed.
+13 findings, 13 closed.
 
 | id | severity | status | finding |
 |---|---|---|---|
@@ -53,3 +53,11 @@ Flipping `if (charsPerToken <= 0) return 0` to `return 1` passed the first versi
 ### The colour stops are not a gap
 
 `TINT_STOPS` survivors are not treated as findings. Which colours the ramp uses is a design decision with no correct answer to hold it to, and the claim a reader relies on, that the legend describes the map, is structural: both are painted from the same array. Mutating a stop changes what you see and makes nothing false. Counting those seven as gaps would have put the rate at 47% and sent the next hour into repainting a legend that already cannot lie.
+
+## Auditor round 6, 2026-12-25: every count disagreed with its own rows
+
+1 finding, 1 closed.
+
+| id | severity | status | finding |
+|---|---|---|---|
+| `PCNT-F1` | low | fixed, tick 262 | The header said 13 findings, 11 closed, 2 open and the rows under it were 14, 14 closed and none open, and the section counts were out as well. Every count here was prose nobody read: `check-audit-status` matched each row to the queue and never looked at the sentence above them. Found by the auditor across six published lists at once, none of which agreed with itself. The gate computes every count from the rows it stands over now, and fails on a header off by one, a section count off by one, and a row moved between sections. |
